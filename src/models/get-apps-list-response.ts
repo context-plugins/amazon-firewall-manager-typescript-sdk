@@ -1,0 +1,23 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { appsListDataSchema, type AppsListData } from "./apps-list-data.js";
+
+export type GetAppsListResponse = {
+  appsList?: AppsListData;
+  /** The Amazon Resource Name (ARN) of the applications list. */
+  appsListArn?: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const getAppsListResponseSchema: Schema<GetAppsListResponse> = s.object<GetAppsListResponse>(
+  {
+    appsList: s.optional(s.lazy(() => appsListDataSchema)),
+    appsListArn: s.optional(s.string()),
+    _keysMap: {
+      appsList: "AppsList",
+      appsListArn: "AppsListArn",
+    },
+  },
+  { additionalProperties: s.json() },
+);
